@@ -210,11 +210,11 @@ Let us try to derive the equations for our 1D example. So we have the quality of
 
 ![](https://raw.githubusercontent.com/ssloy/tutorials/master/tutorials/lqr/doc/f01.png)
 
-We want to minimize it, but under constraints of the system dynamics:
+We want to minimize it under the constraints of the system dynamics:
 
 ![](https://raw.githubusercontent.com/ssloy/tutorials/master/tutorials/lqr/doc/f02.png)
 
-
+Wait-wait-wait, do you see x_k^T Q x_k expression in the wiki? In our case it would be simple x_k^2, but our equation has (x_k-x-N)^2 term. Gosh. **The authors suppose that the final goal is the zero vector!** Why on EARTH it is not mentioned in the article?!
 
 
 
