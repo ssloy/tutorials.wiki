@@ -243,31 +243,31 @@ Here is the result:
 
 Код и картинки доступны <a href="https://github.com/ssloy/tinyrenderer/tree/least_squares/poisson">здесь.</a>
 
-<h1>Пример из жизни</h1>
+# Real life example
 
-Я специально не стал делать вылизанные результаты, т.к. мне хотелось всего-навсего показать, как именно можно применять методы наименьших квадратов, это обучающий код. Давайте я теперь дам пример из жизни:
+As I simply wanted to show you how it is possible to use least squares, the above example is quick and dirty, it is a tutorial code. Let me show you a real life example.
 
-У меня есть некоторое количество фотографий образцов ткани типа вот такой:
+I have plenty of photos of printed fabrics like this one:
 
 ![](https://hsto.org/files/86f/532/a54/86f532a543924307a0bce8188f7d505d.jpg)
 
-Моя задача сделать бесшовные текстуры из фотографий вот такого качества. Для начала я (автоматически) ищу повторяющийся паттерн:
+The goal is to create seamless textures from this kind of photos. First of all I am looking for a repeating pattern (automatically, by means of [phase correlation](https://en.wikipedia.org/wiki/Phase_correlation)):
 
 ![](https://hsto.org/files/920/c2e/a4c/920c2ea4c76c40798356b7d508a28b40.jpg)
 
-Если я вырежу прямо вот этот четырёхугольник, то из-за искажений у меня края не сойдутся, вот пример четыре раза повторённого паттерна:
+If I cut out this quad, then because of non-rigid fabric and lens distortions I will obtain clearly visible seams. Here is the quad mapped on a rectangle, repeated 4 times:
 
 ![](https://hsto.org/files/f1c/11d/0a8/f1c11d0a8fd2454a93c338b54048a671.jpg)
 
-Вот фрагмент, где чётко видно шов:
+Here is a zoom that shows the seam:
 
 ![](https://hsto.org/files/f6c/71a/f7e/f6c71af7effb47debd5b0266e35aeb4c.jpg)
 
-Поэтому я вырезать буду не по ровной линии, вот линия разреза:
+So I won't cut along a straight line, the cut is curved ([I used graph-cut technique](http://www.cc.gatech.edu/cpl/projects/graphcuttextures/)):
 
 ![](https://hsto.org/files/dba/080/272/dba080272597477ca6288de171ae0357.png)
 
-Here is the pattern repeated four times
+Here is the pattern repeated four times:
 
 ![](https://hsto.org/files/1fd/00d/478/1fd00d478db34ca0b5f2a8c307e24419.jpg)
 
@@ -275,8 +275,8 @@ And a zoom on a fragment:
 
 ![](https://hsto.org/files/555/07f/ebb/55507febb6cc44cd903fa38b5bf70f9e.jpg)
 
-Уже лучше, рез шёл не по прямой линии, обойдя всякие завитушки, но всё же шов виден из-за неравномерности освещения на оригинальной фотографии. Вот тут-то и приходит на помощь метод наименьших квадратов для уравнения Пуассона. Вот конечный результат после выравнивания освещения:
+It is much better than before, the cut follows the pattern, but we still see the seam because of the uneven lighting. Here is the good moment to use our least-squares solver for the Poisson problem. Here is the final result:
 
 ![](https://hsto.org/files/4cf/689/2b7/4cf6892b70d644cb8e39f6b9f03e6641.jpg)
 
-Текстура получилась отлично бесшовной, и всё это автоматически из фотографии весьма посредственного качества. Не бойтесь математики, ищите простые объяснения, и будет вам инженерное счастье.
+We obtained a perfectly seamless texture from a so-so photo. Do not be afraid of math and you will have your engineering happiness!
