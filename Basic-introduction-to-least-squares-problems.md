@@ -296,8 +296,8 @@ And a zoom on a fragment:
 
 ![](https://hsto.org/files/555/07f/ebb/55507febb6cc44cd903fa38b5bf70f9e.jpg)
 
-It is much better than before, the cut follows the pattern, but we still see the seam because of the uneven lighting. Here is the good moment to use our least-squares solver for the Poisson problem. Here is the final result:
+It is much better than before, the cut follows the pattern, but we still see the seam because of the uneven lighting. Here is the good moment to use our least-squares solver for the Poisson problem. Here is the final result (clickable):
 
-![](https://hsto.org/files/4cf/689/2b7/4cf6892b70d644cb8e39f6b9f03e6641.jpg)
+[![](https://hsto.org/files/4cf/689/2b7/4cf6892b70d644cb8e39f6b9f03e6641.jpg)](https://hsto.org/files/4cf/689/2b7/4cf6892b70d644cb8e39f6b9f03e6641.jpg)
 
 We obtained a perfectly seamless texture from a so-so photo. Do not be afraid of math and you will have your engineering happiness!
