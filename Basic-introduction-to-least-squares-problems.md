@@ -10,70 +10,72 @@ First of all, it is broadly admitted (in the scientific community at least) that
 
 ![](https://wikimedia.org/api/rest_v1/media/math/render/svg/52f8a3ef721b7705ef72e10d29176a215b088584)
 
+The photo below shows our analysis lecturer, Professor Havin. In his lectures has **defined** the derivative as the coefficient of the first member of Taylor series. Homework assignment: try to imagine the definition for Taylor series that does not use derivatives.
+
 ![](http://spbu.ru/i/upload/faces/professor/xavin.jpg)
  
-This is the photo our our analysis lecture, Professor Havin. In his lectures has **defined** the derivative as the coefficient of the first member of Taylor series. Homework assignment: try to imagine the definition for Taylor series that does not use derivatives.
+I give lectures to computer science students who are **afraid** of maths. If you are afraid of maths, welcome aboard. If you try to read some text and it is impossible to understand, it is poorly written. Math is simple, you just need to find the right words. (Please note that I do not pretend to be a great lecturer.)
 
+My nearest goal is to explain to my students what [Linear-Quadratic Regulator](https://en.wikipedia.org/wiki/Linear-quadratic_regulator) is. Don't be shy, take a look at the page. If you do not understand the text, let us surf through it together, I assure you that with a basic understanding of vectors and matrices you can understand it easily.
 
-Я сейчас имею честь читать лекции студентам, которые <b>боятся</b> математики. Если вы боитесь математики - нам с вами по пути. Как только вы пытаетесь прочитать какой-то текст, и вам кажется, что он чрезмерно сложен, то знайте, что он хреново написан. Я утверждаю, что нет ни одной области математики, о которой нельзя говорить "на пальцах", не теряя при этом точности.
+So this article is a **rapid introduction to least squares problems**, and the core explanations of the LQR is given in the [next one](https://github.com/ssloy/tutorials/wiki/Least-squares-view-on-the-linear-quadratic-regulator).
 
-Задача на ближайшее время: я поручил своим студентам понять, что такое <a href="https://en.wikipedia.org/wiki/Linear-quadratic_regulator">линейно-квадратичный регулятор</a>. Не постесняйтесь, потратьте три минуты своей жизни, сходите по ссылке. Если вы ничего не поняли, то нам с вами по пути. Я (профессиональный математик-программист) тоже ничего не понял. И я уверяю, в этом можно разобраться "на пальцах". На данный момент я не знаю, что это такое, но я уверяю, что мы сумеем разобраться.
-
-Итак, первая лекция, которую я собираюсь прочитать своим студентам после того, как они в ужасе прибегут ко мне со словами, что линейно-квадратичный регулятор - это страшная бяка, которую никогда в жизни не осилить, это <b>методы наименьших квадратов</b>. Умеете ли вы решать линейные уравнения? Если вы читаете этот текст, то скорее всего нет. 
-
-Итак, даны две точки (x0, y0), (x1, y1), например, (1,1) и (3,2), задача найти уравнение прямой, проходящей через эти две точки:
+Do you know how to solve systems of linear equations? If you are reading this text, probably not.
+Let us start. Given two points (x0, y0), (x1, y1), for example, (1,1) and (3,2), the problem is to find an equation of a straight line through these points:
 
 ![](https://habrastorage.org/getpro/habr/post_images/aaf/816/9dc/aaf8169dc9c322d98274787f02fac245.png)
 
-Эта прямая должна иметь уравнение типа следующего:
+This line will have an equation like this one:
 
 ![](https://habrastorage.org/getpro/habr/post_images/eeb/0cf/eb8/eeb0cfeb85de2039d232f7c8933dd6e1.svg)
 
-Здесь альфа и бета нам неизвестны, но известны две точки этой прямой:
+Alpha and beta are unknowns, but we do know two points on the line:
 
 ![](https://habrastorage.org/getpro/habr/post_images/148/13a/8b1/14813a8b14bea8af674bd7a798f55a04.svg)
 
-Можно записать это уравнение в матричном виде:
+For convenience we can put in a matrix form:
 
 ![](https://habrastorage.org/getpro/habr/post_images/cff/143/5a0/cff1435a0e83ffe090eb231d2148a89d.svg)
 
-<i>Тут следует сделать лирическое отступление: что такое матрица? Матрица это не что иное, как двумерный массив. Это способ хранения данных, более никаких значений ему придавать не стоит. Это зависит от нас, как именно интерпретировать некую матрицу. Периодически я буду её интерпретировать как линейное отображение, периодически как квадратичную форму, а ещё иногда просто как набор векторов. Это всё будет уточнено в контексте.</i>
+_A short excursus: what a matrix is? Matrix is nothing more than a 2D array of numbers. It is a way to store data, no more meaning attached. It depends on us how to interpret the data. From times to times I'll interpret it as a linear map, sometimes as a quadratic form, and even as a set of vectors, it should be clear from the context._
 
-Давайте заменим конкретные матрицы на их символьное представление:
+Let us replace actual matrices by their symbolic names:
 
 ![](https://habrastorage.org/getpro/habr/post_images/a52/6f9/cbb/a526f9cbbde1a7d753466a4cd9d2ab7a.svg)
 
-Тогда (alpha, beta) может быть легко найдено:
+Then we can easily find (alpha, beta):
 
 ![](https://habrastorage.org/getpro/habr/post_images/6a6/528/682/6a652868252e4463a51ba07583b33f08.svg)
 
-Более конкретно для наших предыдущих данных:
+To be more specific for our previous data:
 
 ![](https://habrastorage.org/getpro/habr/post_images/aaf/3b8/0ad/aaf3b80ad96475380c9098ccb3c2e35a.svg)
 
 ![](https://habrastorage.org/getpro/habr/post_images/cf7/4b6/f88/cf74b6f886f9a0ed82347012e80c2a84.svg)
 
-Что ведёт к следующему уравнению прямой, проходящей через точки (1,1) и (3,2):
+And we obtain an equation of the straight line through (1,1) и (3,2):
 
 ![](https://habrastorage.org/getpro/habr/post_images/e7d/57c/167/e7d57c16700dabba2ef88e8ac34bc1a8.svg)
 
-Окей, тут всё понятно. А давайте найдём уравнение прямой, проходящей через <b>три</b> точки: (x0,y0), (x1,y1) и (x2,y2):
+Okay, it was really easy. What happens if we want to find a straight line through **three** points: (x0,y0), (x1,y1) и (x2,y2)?
 
 ![](https://habrastorage.org/getpro/habr/post_images/b0b/d60/bfc/b0bd60bfcc4b11fcdb8171c514d1d5f3.svg)
 
-Ой-ой-ой, а ведь у нас три уравнения на две неизвестных! Стандартный математик скажет, что решения не существует. А что скажет программист? А он для начала перепишет предыдующую систему уравнений в следующем виде:
+Shucks. Three equations for two unknowns. A common mathematician would say that no solution exists (in general settings). But the programmer must have the job done. The boss won't listen for any excuses... 
+He rewrites the previous system as follows:
 
 ![](https://habrastorage.org/getpro/habr/post_images/afb/1eb/955/afb1eb955426b67b26026b5a445162fa.svg)
 
-<b>И дальше постарается найти решение, которое меньше всего отклонится от заданных равенств. </b> Давайте назовём вектор (x0,x1,x2) вектором i, (1,1,1) вектором j, а (y0,y1,y2) вектором b:
+**And tries to find the solution that has minimum deviation from given specification.** Let us call vector (x0,x1,x2) by i, vector (1,1,1) by j, and (y0,y1,y2) will be denoted as b:
 
 ![](https://habrastorage.org/getpro/habr/post_images/478/d26/8b3/478d268b340e57a40c5749398bd1c7ee.svg)
 
-В нашем случае векторы i,j,b трёхмерны, следовательно, (в общем случае) решения этой системы не существует. Любой вектор (alpha\*i + beta\*j) лежит в плоскости, натянутой на векторы (i, j). Если b не принадлежит этой плоскости, то решения не существует (равенства в уравнении  не достичь). Что делать? Давайте искать компромисс. Давайте обозначим через <b>e(alpha, beta)</b> насколько именно мы не достигли равенства:
+In our case vectors i,j,b are three-dimensional, therefore, in general settings exact solution does not exits.
+Any vector (alpha*i + beta*j) lies in the plane generated by the basis (i, j). If b does not belong to the plane, no solution. What do we do? We are looking for a good trade-off. Let us denote by e(alpha, beta) our deviation from the exact equality:
 
 ![](https://habrastorage.org/getpro/habr/post_images/780/e35/bcb/780e35bcb6f00ceff6f5710701aaedea.svg)
 
-И будем стараться минимизировать эту ошибку:
+Then we minimize this error:
 
 ![](https://habrastorage.org/getpro/habr/post_images/7af/103/fb4/7af103fb4a1d75bb9c4c2ba7f23489d6.svg)
 
