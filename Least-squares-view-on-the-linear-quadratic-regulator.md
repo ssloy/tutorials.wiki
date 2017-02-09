@@ -4,6 +4,9 @@
 
 > — Hi %username!
 
+I have few students who want to implement a segway-style two-wheeled balancing robot like this one:
+[![](https://hsto.org/getpro/geektimes/post_images/094/7c5/cb4/0947c5cb40f94cdd0fc48bd286631581.jpg)](https://www.youtube.com/watch?v=w-xed-n1gm4)
+
 # Used sources: wiki
 
 Well, whenever I see something new for me, I check <a href="https://en.wikipedia.org/wiki/Linear-quadratic_regulator">wikipedia</a>. In this particular article all I can see is an awful wall of text that I can not understand. However one sentence catches my eye:
