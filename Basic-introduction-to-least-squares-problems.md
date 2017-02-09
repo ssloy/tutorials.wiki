@@ -206,6 +206,8 @@ Naturally, the surface becomes smoother:
 
 It shows an approximation for the so called minimal surface: imagine that we put a soap film on a wire loop. The soap will try to minimize its curvature while passing through the wire loop. Congratulations, you have just solved the famous [Dirichlet problem](https://en.wikipedia.org/wiki/Dirichlet_problem). Sounds cool, but it simply means one linear system solved.
 
+The source code can be found [here](https://github.com/ssloy/tinyrenderer/tree/least_squares).
+
 
 # Poisson's equation
 
