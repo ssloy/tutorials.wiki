@@ -187,4 +187,20 @@ That is better for a physical system, but one minute to accelerate from .5m/s to
 
 This graph is reasonable, we attain the goal in few seconds and the acceleration is bearable. Therefore can conclude that quick convergence to the goal and limitation of the control are concurrent goals.
 
-Note that we are at the first sentence of the "Finite-horizon, discrete-time LQR" wiki paragraph.
+Note that we are at the first sentence of the "Finite-horizon, discrete-time LQR" wiki paragraph. All the rest is filled with ugly formulas that I do not understand. Quite often you need to surf through the text to grasp the keywords you know to project the text onto the basis of your personal knowledge.
+
+So let us sum up: starting from the initial + final settings + number of seconds in between we can find ideal control curve u_k to apply. That is cool, but how can we apply this to our segway problem? Should we resolve all this big system at each time step? I do not know, let us continue reading the wiki article:
+
+> with a performance index defined as
+
+> ![](https://upload.wikimedia.org/math/0/e/b/0eb00584e4d086f23c60d4e0740b0bf2.png)
+
+> the optimal control sequence minimizing the performance index is given by
+
+> ![](https://upload.wikimedia.org/math/6/b/4/6b43b4938520cf4ec39399f1666980f7.png)
+
+> where [AARGH WHAT IS THAT?!]
+
+
+
+
