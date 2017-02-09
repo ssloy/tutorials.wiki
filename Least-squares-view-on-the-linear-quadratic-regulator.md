@@ -25,8 +25,7 @@ Okay, let us contunue reading:
 
 Skipping, I do not want to understand these. Computing continuous functions by hand can be really messy.
 
-> Infinite-horizon, continuous-time LQR,
-[more scary formulas]
+> Infinite-horizon, continuous-time LQR, [even more scary formulas]
 
 Mein gott, improper integrals. Skipping, let us check if there is something interesting below...
 
@@ -243,3 +242,106 @@ Please note that this expression contains other unknowns u_i, but there is one p
 **Therefore, the control loop is really simple: we model the system, compute the magical coefficent F that links u_k and x_k : u_k = -F (x_k - x_N) and implement in the final controller a simple proportional regulator!**
 
 # 2D example
+
+To be completely honest, up to this point I did not write the code, all the above can be done with napkin draft. [Here is](https://github.com/ssloy/tutorials/tree/720a410dc3233d0468f8399887aa2153ff999cc1/tutorials/lqr) the first code I actually wrote for the problem, let me list it here:
+
+```C++
+#include <iostream>
+#include <vector>
+#include "OpenNL_psm.h"
+
+int main() {
+    const int N = 60;
+    const double x0 = 3.1;
+    const double v0 = .5;
+    const double hard_penalty = 100.;
+    const double rho = 16.;
+
+    nlNewContext();
+    nlSolverParameteri(NL_NB_VARIABLES, N*3);
+    nlSolverParameteri(NL_LEAST_SQUARES, NL_TRUE);
+    nlBegin(NL_SYSTEM);
+    nlBegin(NL_MATRIX);
+
+    nlBegin(NL_ROW);
+    nlCoefficient(0, 1); // x0 = 3.1
+    nlRightHandSide(x0);
+    nlScaleRow(hard_penalty);
+    nlEnd(NL_ROW);
+
+    nlBegin(NL_ROW);
+    nlCoefficient(1, 1); // v0 = .5
+    nlRightHandSide(v0);
+    nlScaleRow(hard_penalty);
+    nlEnd(NL_ROW);
+
+    nlBegin(NL_ROW);
+    nlCoefficient((N-1)*3, 1); // xN = 0
+    nlScaleRow(hard_penalty);
+    nlEnd(NL_ROW);
+
+    nlBegin(NL_ROW);
+    nlCoefficient((N-1)*3+1, 1); // vN = 0
+    nlScaleRow(hard_penalty);
+    nlEnd(NL_ROW);
+
+    nlBegin(NL_ROW); // uN = 0, for convenience, normally uN is not defined
+    nlCoefficient((N-1)*3+2, 1);
+    nlScaleRow(hard_penalty);
+    nlEnd(NL_ROW);
+
+    for (int i=0; i<N-1; i++) {
+        nlBegin(NL_ROW); // x{N+1} = xN + vN
+        nlCoefficient((i+1)*3  , -1);
+        nlCoefficient((i  )*3  ,  1);
+        nlCoefficient((i  )*3+1,  1);
+        nlScaleRow(hard_penalty);
+        nlEnd(NL_ROW);
+
+        nlBegin(NL_ROW); // v{N+1} = vN + uN
+        nlCoefficient((i+1)*3+1, -1);
+        nlCoefficient((i  )*3+1,  1);
+        nlCoefficient((i  )*3+2,  1);
+        nlScaleRow(hard_penalty);
+        nlEnd(NL_ROW);
+    }
+
+    for (int i=0; i<N; i++) {
+        nlBegin(NL_ROW); // xi = 0, soft
+        nlCoefficient(i*3, 1);
+        nlEnd(NL_ROW);
+
+        nlBegin(NL_ROW); // vi = 0, soft
+        nlCoefficient(i*3+1, 1);
+        nlEnd(NL_ROW);
+
+        nlBegin(NL_ROW); // ui = 0, soft
+        nlCoefficient(i*3+2, 1);
+        nlScaleRow(rho);
+        nlEnd(NL_ROW);
+    }
+
+    nlEnd(NL_MATRIX);
+    nlEnd(NL_SYSTEM);
+    nlSolve();
+
+    std::vector<double> solution;
+    for (int i=0; i<3*N; i++) {
+        solution.push_back(nlGetVariable(i));
+    }
+
+    nlDeleteContext(nlGetCurrent());
+
+    for (int i=0; i<N; i++) {
+        for (int j=0; j<3; j++) {
+            std::cout << solution[i*3+j] << " ";
+        }
+        std::cout << std::endl;
+    }
+
+    return 0;
+}
+```
+
+
+
