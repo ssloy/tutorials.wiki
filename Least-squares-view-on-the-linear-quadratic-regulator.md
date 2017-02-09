@@ -362,7 +362,7 @@ The maximum deviation between u_i and the weighted difference is less than (1cm/
 
 I [drastically changed](https://github.com/ssloy/tutorials/tree/108ddde79895fe6b14ffb25401690c7ab8006d81/tutorials/lqr) initial settings, but kept magical values a and b from the previous computation.
 
-Вот разница между настоящим оптимальным решением и тем, что мы получаем наитупейшей процедурой, давайте-ка я её ещё раз приведу полностью:
+Here is the deviation between the optimal control and very dumb prediction obtained with the following procedure:
 ```C++
     double xi = x0;
     double vi = v0;
@@ -373,5 +373,37 @@ I [drastically changed](https://github.com/ssloy/tutorials/tree/108ddde79895fe6b
         std::cout << (ui-solution[i*3+2]) << std::endl;
     }
 ```
-
 ![](https://raw.githubusercontent.com/ssloy/tutorials/108ddde79895fe6b14ffb25401690c7ab8006d81/tutorials/lqr/res.png)
+
+No Riccati differential equations proposed by the wiki!
+
+# Let us solve for an actual Riccati equation
+
+The above car problem can be solved with few lines of Matlab code:
+
+```Matlab
+A=[1 1;0 1];
+B=[0;1];
+Q=eye(2);
+R=256;
+F=-dlqr(A,B,Q,R)
+```
+It gives us the solution F=-[0.052 0.354] that is very close to our guess F=-[0.051, 0.347]!
+
+# Conclusion
+
+To create an LQR controller, there are two main difficulties:
+
+a) find good transition (kinematic) matrices A and B that depend on masses, moments of inertia and stuff
+b) find a good balance between concurrent goals: reach the goal quickly, but do not go over maximum control possibility
+
+LQR is a great method of control for a linearized system. The only problem that it asks for a complete knowledge of the system state, it is not always doable. For example, we can only guess the angle of the segway from accelerometer and gyroscope readings. But it is a story for another article.
+
+I wanted to reach three goals:
+a) understand what LQR is
+b) explain it to my students and you
+c) show you that I (as well as most of people I know) understand very little in math papers, it is sad, but not at all a catastrophic situation. Try to find things you know and to project all the things you do not know onto your proper basis of knowledge.
+
+I hope that I succeeded in these three points. I am not a specialist in the control theory, if you have any corrections please do let me know.
+
+Enjoy!
