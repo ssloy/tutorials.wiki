@@ -162,4 +162,6 @@ Oookaay, the car indeed accelerates to the given speed, but the acceleration is 
     }
 ```
 
-[Here is the corresponding commit](https://github.com/ssloy/tutorials/tree/35d1a19d05ae92985edab129feac8dc62bb47d20/tutorials/lqr)
+[Here is the corresponding commit](https://github.com/ssloy/tutorials/tree/35d1a19d05ae92985edab129feac8dc62bb47d20/tutorials/lqr), and the solution looks as follows:
+
+![](https://raw.githubusercontent.com/ssloy/tutorials/35d1a19d05ae92985edab129feac8dc62bb47d20/tutorials/lqr/res.png)
