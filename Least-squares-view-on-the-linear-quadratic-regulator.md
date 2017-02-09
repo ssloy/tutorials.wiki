@@ -10,9 +10,7 @@ I have few students who want to implement a segway-style two-wheeled balancing r
 
 [![](https://hsto.org/getpro/geektimes/post_images/094/7c5/cb4/0947c5cb40f94cdd0fc48bd286631581.jpg)](https://www.youtube.com/watch?v=w-xed-n1gm4)
 
-They thought to use a [PID regulator](https://en.wikipedia.org/wiki/PID_controller), but failed to find good coefficients and came to ask for a help. I am not an expert in the control theory, however I [saw](https://www.youtube.com/watch?v=m5duyke8FDE) a guy to mention that he failed with PID, but that [LQR](https://en.wikipedia.org/wiki/Linear-quadratic_regulator) worked out for him. So I took my time to document me on the LQR, and I wanted to explain to you whait I learned. It is also a good opportunity to show you how I read math text, it is a major part of my work.
-
-**This page does not explain how to build balancing bots, it is an introduction to LQR.**
+They thought to use a [PID regulator](https://en.wikipedia.org/wiki/PID_controller), but failed to find good coefficients and came to ask for a help. I am not an expert in the control theory, however I [saw](https://www.youtube.com/watch?v=m5duyke8FDE) a guy to mention that he failed with PID, but that [LQR](https://en.wikipedia.org/wiki/Linear-quadratic_regulator) worked out for him. So I took my time to document me on the LQR, and I wanted to explain to you whait I learned. It is also a good opportunity to show you how I read math text, it is a major part of my work. **This page does NOT explain how to build balancing bots, it is an introduction to LQR.**
 
 # Used sources: wiki
 
