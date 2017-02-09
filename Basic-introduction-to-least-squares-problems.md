@@ -186,7 +186,7 @@ It seems cool, the model is effectively smoothed, but it is shrunk and deviates 
         }
 ```
 
-For all vertices on the border instead of adding an equation v_i = verts[i][d] I add an equation 1000*v_i = 1000*verts[i][d]. What does it change? It changes the quadratic form of our error. A deviation from initial position on the border costs 1000*1000 times more than a deviation from initial position for other vertices. It means that we attached much more strong springs on the boundary vertices. The final solution prefers to stretch other springs. Here is the result:
+For all vertices on the border instead of adding an equation v_i = verts[i][d] I add an equation 1000 * v_i = 1000 * verts[i][d]. What does it change? It changes the quadratic form of our error. A deviation from initial position on the border costs 1000*1000 times more than a deviation from initial position for other vertices. It means that we attached much more strong springs on the boundary vertices. The final solution prefers to stretch other springs. Here is the result:
 
 ![](https://hsto.org/files/a3a/e29/245/a3ae292454464629b87426c74fea5a9b.png)
 
