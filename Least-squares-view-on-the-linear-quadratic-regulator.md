@@ -185,3 +185,6 @@ That is better for a physical system, but one minute to accelerate from .5m/s to
 
 ![](https://raw.githubusercontent.com/ssloy/tutorials/a704594dc6694352e121276ecc594a2b37ab75d6/tutorials/lqr/res.png)
 
+This graph is reasonable, we attain the goal in few seconds and the acceleration is bearable. Therefore can conclude that quick convergence to the goal and limitation of the control are concurrent goals.
+
+Note that we are at the first sentence of the "Finite-horizon, discrete-time LQR" wiki paragraph.
