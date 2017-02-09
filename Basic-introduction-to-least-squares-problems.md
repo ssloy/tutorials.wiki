@@ -104,17 +104,17 @@ We are looking for the vector **x**=(alpha, beta) such that:
 
 ![](https://habrastorage.org/getpro/habr/post_images/8b2/d3c/8d9/8b2d3c8d9ccce47c104debf0140438ad.svg)
 
-Let me 
-Напоминаю, что этот вектор x=(alpha, beta) является минимумом квадратичной функции ||e(alpha, beta)||^2:
+Let me remind you that the vector **x**=(alpha, beta) minimizes the squared norm ||**e**(alpha, beta)||^2:
+
 ![](https://habrastorage.org/getpro/habr/post_images/98a/46a/1e0/98a46a1e0865fc460173951f438cd3ba.svg)
 
-Тут нелишним будет вспомнить, что матрицу можно интерпретирвать в том числе как и квадратичную форму, например, единичная матрица ((1,0),(0,1)) может быть интерпретирована как функция x^2 + y^2:
+Now is a good moment to recall that a matrix can be interpreted as a quadratic form. For example, an identity matrix  ((1,0),(0,1)) can be interpreted as the function x^2 + y^2:
 
 ![](https://habrastorage.org/getpro/habr/post_images/3d3/c8d/b4c/3d3c8db4cc91ca5ce6abe1bf786da2dc.svg)
 
 ![](https://habrastorage.org/getpro/habr/post_images/cc9/2f1/623/cc92f162312986ee52287877166829de.png)
 
-Вся эта гимнастика известна под именем <a href="https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%B3%D1%80%D0%B5%D1%81%D1%81%D0%B8%D1%8F_(%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0)">линейной регрессии</a>.
+All this acrobatics is known under the name of <a href="https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%B3%D1%80%D0%B5%D1%81%D1%81%D0%B8%D1%8F_(%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0)">linear regression</a>.
 
 <h1>Уравнение Лапласа с граничным условием Дирихле</h1>
 Теперь простейшая реальная задача: имеется некая триангулированная поверхность, необходимо её сгладить. Например, давайте загрузим модель моего лица:
