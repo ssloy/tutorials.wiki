@@ -78,10 +78,9 @@ My original post in Russian is available [here](https://habrahabr.ru/post/277275
 
 ![](https://habrastorage.org/getpro/habr/post_images/a75/c8f/b20/a75c8fb2010a0f1013d8c1d2b0946b4c.png)
 
-Иными словами: мы ищем такую прямую, что сумма квадратов длин расстояний от всех точек до этой прямой минимальна:
+Иными словами: мы ищем такую прямую, что сумма квадратов длин (по вертикали) расстояний от всех точек до этой прямой минимальна:
 
-
-![](https://habrastorage.org/getpro/habr/post_images/950/e58/169/950e5816917479186fb13dd177e5fcdc.png)
+![](https://raw.githubusercontent.com/ssloy/tutorials/master/tutorials/ls_b.png)
 
 Совсеми иными словами (осторожно, плохо формализовано, но на пальцах должно быть ясно): мы берём все возможные прямые между всеми парами точек и ищем среднюю прямую между всеми:
 
