@@ -151,3 +151,15 @@ So, we have added all the hard constraints in our system. But what are we lookin
 Our system is ready, we specified hard constraints for the behaviour of the dynamics, as well as the quadratic cost for the solution quality. Let us run the code and see what we obtain for the solution x_i, u_i. Here the red line is the speed, the green one is the acceleration:
 
 ![](https://raw.githubusercontent.com/ssloy/tutorials/2ac7a4d03f2dfb4ee4d26431d89f8e0dff81eaf5/tutorials/lqr/res.png)
+
+Oookaay, the car indeed accelerates to the given speed, but the acceleration is waaay to high for a real physical system. Let us modify our cost function and say that the acceleration is to be as low as possible:
+
+```C++
+    for (int i=0; i<N; i++) {
+        nlBegin(NL_ROW); // ui = 0, soft
+        nlCoefficient(i*2+1, 1);
+        nlEnd(NL_ROW);
+    }
+```
+
+[Here is the corresponding commit](https://github.com/ssloy/tutorials/tree/35d1a19d05ae92985edab129feac8dc62bb47d20/tutorials/lqr)
