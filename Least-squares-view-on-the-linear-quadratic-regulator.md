@@ -1,2 +1,37 @@
 > — Hi, my name is %username and I secretely disclose the brackets in sums expressed in sigma notation to understand what is happening.
 > — Hi %username!
+
+# Used sources: wiki
+
+Well, whenever I see something new for me, I check <a href="https://en.wikipedia.org/wiki/Linear-quadratic_regulator">wikipedia</a>. In this particular article all I can see is an awful wall of text that I can not understand. However one sentence catches my eye:
+
+>The theory of optimal control is concerned with operating a dynamic system at minimum cost. The case where the system dynamics are described by a set of linear differential equations and the cost is described by a quadratic function is called the LQ problem.
+
+This sentence means that for a physical object the control (e.g. tension for a motor) can be chosen by minimizing some cost function. Cool, I can sense least squares problem and this is **good**. 
+
+Okay, let us contunue reading:
+
+> Finite-horizon, continuous-time LQR,
+[scary formulas]
+
+Skipping, I do not want to understand these. Computing continuous functions by hand can be really messy.
+
+> Infinite-horizon, continuous-time LQR,
+[more scary formulas]
+
+Mein gott, improper integrals. Skipping, let us check if there is something interesting below...
+
+> Finite-horizon, discrete-time LQR
+
+Cool, I like discrete systems. There is a system that can be described by a set of values x, we observe it every few moments (any time interval for me equals one second unless specified otherwise). No more derivatives, they can be approximated as (x_{k+1}-x_{k})/1 sec = x_{k+1}-x_{k}. All we have to do now is to understand what x_k is.
+
+# 1D example
+
+In his book Feynman wrote how he read all the equations:
+
+> Actually, there was a certain amount of genuine quality to my guesses. I had a scheme, which I still use today when somebody is explaining something that I'm trying to understand: I keep making up examples. For instance, the mathematicians would come in with a terrific theorem, and they're all excited. As they're telling me the conditions of the theorem, I construct something which fits all the conditions. You know, you have a set (one ball) — disjoint (two balls). Then the balls turn colors, grow hairs, or whatever, in my head as they put more conditions on. Finally they state the theorem, which is some dumb thing about the ball which isn't true for my hairy green ball thing, so I say, "False!"
+
+
+
+Ну а мы что, круче Фейнмана? Лично я нет. Поэтому давайте так. Имеется автомобиль, едущий с некой начальной скоростью. Задача его разогнать до некой финальной скорости, при этом единственное, на что мы можем влиять, это на педаль газа, сиречь на ускорение автомобиля.
+
