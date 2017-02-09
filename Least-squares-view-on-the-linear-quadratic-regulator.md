@@ -105,3 +105,49 @@ int main() {
     return 0;
 }
 ```
+
+Let us find what is happening in the source code. First of all I say that N=60, i give 60 seconds for the car to accelerate. Then I say that the goal speed is 2.3 m/s, the initial speed is .5 m/s (I took arbitrary values). I will have 60*2 variables: 60 speed values as well 60 acceleration values (strictly speaking, there are 59 accelerations, but it is easier for me to say we have 60 and force the last to be zero)
+
+Therefore, I have 2*N variables (N=6), even variables (as every programmer I start counting from zero) are for the speed, odd variables are for the acceleration. I specify the initial and the final speed by these lines of code, they say that the initial speed must be equal to x0 (.5m/s), the final speed equal to xN (2.3m/s):
+
+```C++
+    nlBegin(NL_ROW); // x0 = x0
+    nlCoefficient(0, 1);
+    nlRightHandSide(x0);
+    nlScaleRow(hard_penalty);
+    nlEnd(NL_ROW);
+
+    nlBegin(NL_ROW); // xN = xN
+    nlCoefficient((N-1)*2, 1);
+    nlRightHandSide(xN);
+    nlScaleRow(hard_penalty);
+    nlEnd(NL_ROW);
+```
+
+We know that the car must obey x{i+1} = xi + ui, so let us add N-1 equations in our system:
+
+```C++
+    for (int i=0; i<N-1; i++) {
+        nlBegin(NL_ROW); // x{i+1} = xi + ui
+        nlCoefficient((i+1)*2  , -1);
+        nlCoefficient((i  )*2  ,  1);
+        nlCoefficient((i  )*2+1,  1);
+        nlScaleRow(hard_penalty);
+        nlEnd(NL_ROW);
+    }
+```
+
+So, we have added all the hard constraints in our system. But what are we looking to optimize for? For the first run let us say that we want x_i to reach the final speed xN as fast as it can:
+
+```C++
+    for (int i=0; i<N; i++) {
+        nlBegin(NL_ROW); // xi = xN, soft
+        nlCoefficient(i*2, 1);
+        nlRightHandSide(xN);
+        nlEnd(NL_ROW);
+    }
+```
+
+Our system is ready, we specified hard constraints for the behaviour of the dynamics, as well as the quadratic cost for the solution quality. Let us run the code and see what we obtain for the solution x_i, u_i. Here the red line is the speed, the green one is the acceleration:
+
+![](https://raw.githubusercontent.com/ssloy/tutorials/2ac7a4d03f2dfb4ee4d26431d89f8e0dff81eaf5/tutorials/lqr/res.png)
