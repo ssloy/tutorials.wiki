@@ -104,7 +104,9 @@ We are looking for the vector **x**=(alpha, beta) such that:
 
 ![](https://habrastorage.org/getpro/habr/post_images/8b2/d3c/8d9/8b2d3c8d9ccce47c104debf0140438ad.svg)
 
-Let me remind you that the vector **x**=(alpha, beta) minimizes the squared norm ||**e**(alpha, beta)||^2:
+So we solve this regular linear system for the vector **x** and we are done.
+
+As a side note, it is easy to see that the vector **x**=(alpha, beta) minimizes the squared norm ||**e**(alpha, beta)||^2:
 
 ![](https://habrastorage.org/getpro/habr/post_images/98a/46a/1e0/98a46a1e0865fc460173951f438cd3ba.svg)
 
@@ -116,12 +118,16 @@ Now is a good moment to recall that a matrix can be interpreted as a quadratic f
 
 All this acrobatics is known under the name of <a href="https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%B3%D1%80%D0%B5%D1%81%D1%81%D0%B8%D1%8F_(%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0)">linear regression</a>.
 
-<h1>Уравнение Лапласа с граничным условием Дирихле</h1>
-Теперь простейшая реальная задача: имеется некая триангулированная поверхность, необходимо её сгладить. Например, давайте загрузим модель моего лица:
+
+# Dirichlet problem for the Laplace equation
+
+Usually least squares introductory lectures stop at the linear regression, but I need to get you a bit further. Let us consider a simple, but non-trivial problem. Let us say we have a triangulated surface that we need to smooth a bit. For example, here is a 3d model of my head:
 
 ![](https://habrastorage.org/getpro/habr/post_images/844/cdf/50a/844cdf50aff42605ab666464a089fcfe.png)
 
-Изначальный коммит доступен <a href="https://github.com/ssloy/tinyrenderer/tree/67ce731c11431b7d9fa8d652aa93d5b584cabfab">здесь</a>. Для минимизации внешних зависимостей я взял код своего софтверного рендерера, уже <a href="http://habrahabr.ru/post/248153/">подробно описанного</a> на хабре. Для решения линейной системы я пользуюсь <a href="http://alice.loria.fr/index.php/software/4-library/23-opennl.html">OpenNL</a>, это отличный солвер, который, правда, очень сложно установить: нужно скопировать два файла (.h+.c) в папку с вашим проектом. Всё сглаживание делается следующим кодом:
+The starting code base is [available here](https://github.com/ssloy/tinyrenderer/tree/67ce731c11431b7d9fa8d652aa93d5b584cabfab). In order to minimize external dependencies I took 3d model parser from my [computer graphics course](https://github.com/ssloy/tinyrenderer/wiki). I solve linear systems with [OpenNL](http://alice.loria.fr/index.php/software/4-library/23-opennl.html). It is a very nice solver easy to use and install: you simply put two files (.h and .c) in your project.
+
+All the smoothing can be done with the following code:
 
 ```C++
     for (int d=0; d<3; d++) {
@@ -158,17 +164,17 @@ All this acrobatics is known under the name of <a href="https://ru.wikipedia.org
     }
 ```
 
-X, Y и Z координаты отделимы, я их сглаживаю по отдельности. То есть, я решаю три системы линейных уравнений, каждое имеет количество переменных равным количеству вершин в моей модели. Первые n строк матрицы A имеют только одну единицу на строку, а первые n строк вектора b имеют оригинальные координаты модели. То есть, я привязываю по пружинке между новым положением вершины и старым положением вершины - новые не должны слишком далеко уходить от старых.
+X, Y and Z coordinates are separable, I smooth it separately one from another. It means that I solve three different linear systems, and number of variables in these systems is equal to the number of vertices in the 3d model. First n rows of the matrix A have one 1 per row, and first n rows of the column-vector b contain corresponding vertex coordinates. It means that I put a spring between the new and the old vertex position: new positions should not be very far from the initial ones.
 
-Все последующие строки матрицы A (faces.size()*3 = количеству рёбер всех треугольников в сетке) имеют одно вхождение 1 и одно вхождение -1, причём вектор b имеет нулевые компоненты напротив. Это значит, я вешаю пружинку на каждое ребро нашей треугольной сетки: все рёбра стараются получить одну и ту же вершину в качестве отправной и финальной точки. 
+All following rows of the matrix A (faces.size()*3 = number of edges for all triangles in the mesh) have one 1 entry and one -1 entry per row, and corresponding entry of the vector b is zero. It means that I put a spring between all the vertices that share an edge.
 
-<b>Ещё раз: переменными являются все вершины, причём они не могут далеко отходить от изначального положения, но при этом стараются стать похожими друг на друга.</b>
+**Let us repeat once again: my variables are vertex positions, they can not go far from initial coordinates, but they do want to come near to their neighbours.**
 
-Вот результат:
+Here is the result:
 
 ![](https://hsto.org/files/b14/093/e48/b14093e488d34f0abd9d61453a8058cd.png)
 
-Всё бы было хорошо, модель действительно сглажена, но она отошла от своего изначального края.  Давайте чуть-чуть изменим код:
+It seems cool, the model is effectively smoothed, but it is shrunk and deviates from its initial border. Let us modify the source code a little bit:
 
 ```C++
         for (int i=0; i<(int)verts.size(); i++) {
@@ -180,21 +186,21 @@ X, Y и Z координаты отделимы, я их сглаживаю по
         }
 ```
 
-В нашей матрице A я для вершин, что находятся на краю, добавляю не строку из разряда v_i = verts[i][d], а 1000*v_i = 1000*verts[i][d]. Что это меняет? А меняет это нашу квадратичную форму ошибки. Теперь единичное отклонение от вершины на краю будет стоить не одну единицу, как раньше, а 1000*1000 единиц. То есть, мы повесили более сильную пружинку на крайние вершины, решение предпочтёт сильнее растянуть другие. Вот результат:
+For all vertices on the border instead of adding an equation v_i = verts[i][d] I add an equation 1000*v_i = 1000*verts[i][d]. What does it change? It changes the quadratic form of our error. A deviation from initial position on the border costs 1000*1000 times more than a deviation from initial position for other vertices. It means that we attached much more strong springs on the boundary vertices. The final solution prefers to stretch other springs. Here is the result:
 
 ![](https://hsto.org/files/a3a/e29/245/a3ae292454464629b87426c74fea5a9b.png)
 
-Давайте вдвое усилим пружинки между вершинами:
+Let us put two times stronger springs between neighbouring vertices:
 ```C++
                 nlCoefficient(face[ j     ],  2);
                 nlCoefficient(face[(j+1)%3], -2);
 ```
 
-Логично, что поверхность стала более гладкой:
+Naturally, the surface becomes smoother:
 
 ![](https://hsto.org/files/3bd/02f/ee4/3bd02fee414346d5ada9ae47290dbff7.png)
 
-А теперь ещё в сто раз сильнее:
+100 times stronger springs:
 
 ![](https://hsto.org/files/25f/8bd/0d8/25f8bd0d8d654e65914067e90efebae4.png)
 
