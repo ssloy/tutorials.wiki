@@ -9,7 +9,7 @@ Well, whenever I see something new for me, I check <a href="https://en.wikipedia
 
 >The theory of optimal control is concerned with operating a dynamic system at minimum cost. The case where the system dynamics are described by a set of linear differential equations and the cost is described by a quadratic function is called the LQ problem.
 
-This sentence means that for a physical object the control (e.g. tension for a motor) can be chosen by minimizing some cost function. Cool, I can sense least squares problem and this is **good**. 
+This sentence means that for a physical object (e.g. a car) the control (e.g. steering wheel angle) can be chosen by minimizing some cost function. Cool, I can sense least squares problem and this is **good**. 
 
 Okay, let us contunue reading:
 
