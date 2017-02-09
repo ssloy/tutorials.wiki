@@ -202,5 +202,19 @@ So let us sum up: starting from the initial + final settings + number of seconds
 > where [AARGH WHAT IS THAT?!]
 
 
+Well, let us stop a moment. I do not really understand what goes after "J=...", but it looks like a quadratic function that we have just tried: reach goal quickly with little efforts. 
+
+But then I see the magic formula u_k = -F x_k. Stop. This looks really, really interesting. If we recall our 1D example, it means that the gas pedal position (green curve) must be equal to the speed (red curve), multiplied by a constant. If we look at the above graph, it does look so!
+
+Let us try to derive the equations for our 1D example. So we have the quality of control function J:
+
+![](https://raw.githubusercontent.com/ssloy/tutorials/master/tutorials/lqr/doc/f01.png)
+
+We want to minimize it, but under constraints of the system dynamics:
+
+![](https://raw.githubusercontent.com/ssloy/tutorials/master/tutorials/lqr/doc/f02.png)
+
+
+
 
 
