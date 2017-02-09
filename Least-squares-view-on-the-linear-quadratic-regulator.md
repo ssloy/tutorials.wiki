@@ -183,5 +183,5 @@ That is better for a physical system, but one minute to accelerate from .5m/s to
 
 [Here is the corresponding commit](https://github.com/ssloy/tutorials/tree/a704594dc6694352e121276ecc594a2b37ab75d6), and the solution is:
 
-!()[https://raw.githubusercontent.com/ssloy/tutorials/a704594dc6694352e121276ecc594a2b37ab75d6/tutorials/lqr/res.png]
+![](https://raw.githubusercontent.com/ssloy/tutorials/a704594dc6694352e121276ecc594a2b37ab75d6/tutorials/lqr/res.png)
 
