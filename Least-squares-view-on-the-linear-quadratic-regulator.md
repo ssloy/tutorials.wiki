@@ -39,7 +39,7 @@ So, let us suppose that we have an ideal car with the following law:
 
 ![](https://raw.githubusercontent.com/ssloy/tutorials/master/tutorials/lqr/doc/f00.png)
 
-x_k - is the speed of the car at the second k, u_k - is the position of the gas pedal at the same moment, we can interpret it as an acceleration. So, we are starting with some speed x_0, and then we perform a numerical integration. Scary words aside, if we have a speed x_0 and acceleration u_0, then in one second the speed will be equal to x_0 + u_0. Please note that the units are right: I am not summing m/s with (m/s)/s, the speed increment will be obtained by multiplying the acceleration by 1 second time interval. **All coefficients in my imaginary experiments are equal either to 0, either to 1**.
+x_k - is the speed of the car at the second k, u_k - is the position of the gas pedal at the same moment, we can interpret it as an acceleration. So, we are starting with some speed x_0, and then we perform a numerical integration. Scary words aside, if we have a speed x_0 and acceleration u_0, then in one second the speed will be equal to x_0 + u_0. Please note that the units are right: I am not summing m/s with (m/s)/s, the speed increment will be obtained by multiplying the acceleration by 1 second time interval. **All coefficients in my imaginary experiments are equal either to 0 or 1**.
 
 So to understand what is happening I write [the following code](https://github.com/ssloy/tutorials/tree/2ac7a4d03f2dfb4ee4d26431d89f8e0dff81eaf5/tutorials/lqr). I write **tons** of disposable code that I throw away immediately.
 
