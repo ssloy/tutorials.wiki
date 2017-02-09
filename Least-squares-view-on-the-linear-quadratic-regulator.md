@@ -343,5 +343,35 @@ int main() {
 }
 ```
 
+Here the problem is the same as before, but we have two variables in the system: car's coordinate and its speed. Starting from given position and speed (x0, v0), we need to reach final position and speed (0,0). In other words, we need to stop the car in the origin of our coordinate system. The dynamics of our system can be described with two equations x_{k+1} = x_k + v_k, and v_{k+1} = v_k + u_k.
 
+Since this code looks exactly the same as the previous one, it should not pose any problems. Here is the solution:
 
+![](https://raw.githubusercontent.com/ssloy/tutorials/720a410dc3233d0468f8399887aa2153ff999cc1/tutorials/lqr/res.png)
+
+Red curve - coordinate, green one - speed, blue one - gas pedal state. If the wiki is right, the blue curve must be a weighted sum of the red and green curves. Hmm, is that so? Let us find out!
+
+So we need to find two numbers a and b such that u_i = a*x_i + b*v_i. And this is nothing else than simple [linear regression](https://en.wikipedia.org/wiki/Linear_regression). Let us run the [following program](https://github.com/ssloy/tutorials/tree/715887cc2835ac8a779e35e1e72c750bca8c7309/tutorials/lqr).
+This program computes all three curves as before, and then computes for the values a and b such that blue curve = a*red curve + b*green curve.
+
+Here is the difference between actual u_i and the weighted sum of red and green curves:
+
+![](https://raw.githubusercontent.com/ssloy/tutorials/715887cc2835ac8a779e35e1e72c750bca8c7309/tutorials/lqr/res.png)
+
+The maximum deviation between u_i and the weighted difference is less than (1cm/s)/s, cool! The above commit gives the values  a=-0.0513868, b=-0.347324. The deviation is small, but we started from the same initial position. What happens if we change it? Would we predict the optimal control as well? Let us find out.
+
+I [drastically changed](https://github.com/ssloy/tutorials/tree/108ddde79895fe6b14ffb25401690c7ab8006d81/tutorials/lqr) initial settings, but kept magical values a and b from the previous computation.
+
+Вот разница между настоящим оптимальным решением и тем, что мы получаем наитупейшей процедурой, давайте-ка я её ещё раз приведу полностью:
+```C++
+    double xi = x0;
+    double vi = v0;
+    for (int i=0; i<N; i++) {
+        double ui = xi*a + vi*b;
+        xi = xi + vi;
+        vi = vi + ui;
+        std::cout << (ui-solution[i*3+2]) << std::endl;
+    }
+```
+
+![](https://raw.githubusercontent.com/ssloy/tutorials/108ddde79895fe6b14ffb25401690c7ab8006d81/tutorials/lqr/res.png)
