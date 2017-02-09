@@ -165,3 +165,23 @@ Oookaay, the car indeed accelerates to the given speed, but the acceleration is 
 [Here is the corresponding commit](https://github.com/ssloy/tutorials/tree/35d1a19d05ae92985edab129feac8dc62bb47d20/tutorials/lqr), and the solution looks as follows:
 
 ![](https://raw.githubusercontent.com/ssloy/tutorials/35d1a19d05ae92985edab129feac8dc62bb47d20/tutorials/lqr/res.png)
+
+That is better for a physical system, but one minute to accelerate from .5m/s to 2.3m/s? Come on! Let us add both wishes to attain the final speed as fast as possible, but to keep overall acceleration as low as we can:
+
+```C++
+    for (int i=0; i<N; i++) {
+        nlBegin(NL_ROW); // ui = 0, soft
+        nlCoefficient(i*2+1, 1);
+        nlEnd(NL_ROW);
+
+        nlBegin(NL_ROW); // xi = xN, soft
+        nlCoefficient(i*2, 1);
+        nlRightHandSide(xN);
+        nlEnd(NL_ROW);
+    }
+```
+
+[Here is the corresponding commit](https://github.com/ssloy/tutorials/tree/a704594dc6694352e121276ecc594a2b37ab75d6), and the solution is:
+
+!()[https://raw.githubusercontent.com/ssloy/tutorials/a704594dc6694352e121276ecc594a2b37ab75d6/tutorials/lqr/res.png]
+
