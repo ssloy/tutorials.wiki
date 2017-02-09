@@ -204,25 +204,31 @@ Naturally, the surface becomes smoother:
 
 ![](https://hsto.org/files/25f/8bd/0d8/25f8bd0d8d654e65914067e90efebae4.png)
 
-Что это? Представьте, что мы обмакнули проволочное кольцо в мыльную воду. В итоге образовавшаяся мыльная плёнка будет стараться иметь наименьшую кривизну, насколько это возможно, касаясь-таки границы - нашего проволочного кольца. Именно это мы и получили, зафиксировав границу и попросив получить гладкую поверхность внутри. Поздравляю вас, мы только что решили <a href="https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B0_%D0%94%D0%B8%D1%80%D0%B8%D1%85%D0%BB%D0%B5">уравнение Лапласа с граничными условиями Дирихле.</a> Круто звучит? А на деле всего-навсего одну систему линейных уравнений решить.
+It shows an approximation for the so called minimal surface: imagine that we put a soap film on a wire loop. The soap will try to minimize its curvature while passing through the wire loop. Congratulations, you have just solved the famous [Dirichlet problem](https://en.wikipedia.org/wiki/Dirichlet_problem). Sounds cool, but it simply means one linear system solved.
 
-<h1>Уравнение Пуассона</h1>
-Давайте ещё крутое <a href="https://ru.wikipedia.org/wiki/%D0%A3%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5_%D0%9F%D1%83%D0%B0%D1%81%D1%81%D0%BE%D0%BD%D0%B0">имя вспомним.</a>
 
-Предположим, что у меня есть такая картинка:
+# Poisson's equation
+
+Let us recall one more [cool name](https://en.wikipedia.org/wiki/Poisson%27s_equation). Imagine that we have this image:
+
 
 ![](https://hsto.org/files/330/c8e/bf0/330c8ebf0f1441598f125d9cca54ee87.jpg)
 
-Всем хороша, только стул мне не нравится.
+The image is cool, but I do not like the chair.
 
-Разрежу картинку пополам:
+I cut the image in two halves:
+
 ![](https://hsto.org/files/f63/f81/680/f63f81680fdf4686971dc934c27d4bde.png)
+
 ![](https://hsto.org/files/3e3/5d5/56d/3e35d556d5e14ef385a70e831749be3b.png)
 
-И выделю руками стул:
+Create a mask by hand:
+
 ![](https://hsto.org/files/ad8/d60/526/ad8d60526fa24d5b95b4cb87da690f3c.png)
 
-Затем всё, что белое в маске, притяну к левой части картинки, а заодно по всей картинке скажу, что разница между двумя соседними пикселями должна равняться разнице между двумя соседними пикселями правой картинки:
+Then I put the following system of springs:
+1) the white part of the mask is attached to the left half of the image
+2) for all the left half I say that the difference between two neighboring pixels should be equal to the difference between corresponding pixels in the right half
 
 ```C++
     for (int i=0; i<w*h; i++) {
@@ -254,7 +260,7 @@ Here is the result:
 
 ![](https://hsto.org/files/522/c38/3c9/522c383c9730476680bcabfa95e90e51.jpg)
 
-Код и картинки доступны <a href="https://github.com/ssloy/tinyrenderer/tree/least_squares/poisson">здесь.</a>
+The source code and the images can be found [here](https://github.com/ssloy/tinyrenderer/tree/least_squares/poisson)
 
 # Real life example
 
