@@ -223,3 +223,11 @@ After realizing this I take a deep breath and continue. Now let us express all x
 Cool, now it is the time for the brackets disclosure (cf. the epigraph):
 
 ![](https://raw.githubusercontent.com/ssloy/tutorials/master/tutorials/lqr/doc/f04.png)
+
+The dots mean all the stuff that does not depend on the u_0. We are looking for the minimum, so the partial derivative w.r.t. to u_0 must be zero:
+
+![](https://raw.githubusercontent.com/ssloy/tutorials/master/tutorials/lqr/doc/f05.png)
+
+Finally, we obtain that the control u_0 is optimal only if it has the following expression:
+
+![](https://raw.githubusercontent.com/ssloy/tutorials/master/tutorials/lqr/doc/f06.png)
