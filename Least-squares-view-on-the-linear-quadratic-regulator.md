@@ -42,7 +42,66 @@ So, let us suppose that we have an ideal car with the following law:
 
 x_k - is the speed of the car at the second k, u_k - is the position of the gas pedal at the same moment, we can interpret it as an acceleration. So, we are starting with some speed x_0, and then we perform a numerical integration. Scary words aside, if we have a speed x_0 and acceleration u_0, then in one second the speed will be equal to x_0 + u_0. Please note that the units are correct: I am not summing m/s with (m/s)/s, the speed increment will be obtained by multiplying the acceleration by 1 second time interval. **All coefficients in my imaginary experiments are equal either to 0 or 1**.
 
-So to understand what is happening I write [the following code](https://github.com/ssloy/tutorials/tree/2ac7a4d03f2dfb4ee4d26431d89f8e0dff81eaf5/tutorials/lqr). I write **tons** of disposable code that I throw away immediately.
+So to understand what is happening I write [the following code](https://github.com/ssloy/tutorials/tree/2ac7a4d03f2dfb4ee4d26431d89f8e0dff81eaf5/tutorials/lqr). I write **tons** of disposable code that I throw away immediately. As usual, I use [OpenNL](http://alice.loria.fr/index.php/software/4-library/23-opennl.html) to solve sparse linear systems of equations.
 
+```C++
+#include <iostream>
+#include "OpenNL_psm.h"
 
+int main() {
+    const int N = 60;
+    const double xN = 2.3;
+    const double x0 = .5;
+    const double hard_penalty = 100.;
 
+    nlNewContext();
+    nlSolverParameteri(NL_NB_VARIABLES, N*2);
+    nlSolverParameteri(NL_LEAST_SQUARES, NL_TRUE);
+    nlBegin(NL_SYSTEM);
+    nlBegin(NL_MATRIX);
+
+    nlBegin(NL_ROW); // x0 = x0
+    nlCoefficient(0, 1);
+    nlRightHandSide(x0);
+    nlScaleRow(hard_penalty);
+    nlEnd(NL_ROW);
+
+    nlBegin(NL_ROW); // xN = xN
+    nlCoefficient((N-1)*2, 1);
+    nlRightHandSide(xN);
+    nlScaleRow(hard_penalty);
+    nlEnd(NL_ROW);
+
+    nlBegin(NL_ROW); // uN = 0, for convenience, normally uN is not defined
+    nlCoefficient((N-1)*2+1, 1);
+    nlScaleRow(hard_penalty);
+    nlEnd(NL_ROW);
+
+    for (int i=0; i<N-1; i++) {
+        nlBegin(NL_ROW); // x{i+1} = xi + ui
+        nlCoefficient((i+1)*2  , -1);
+        nlCoefficient((i  )*2  ,  1);
+        nlCoefficient((i  )*2+1,  1);
+        nlScaleRow(hard_penalty);
+        nlEnd(NL_ROW);
+    }
+
+    for (int i=0; i<N; i++) {
+        nlBegin(NL_ROW); // xi = xN, soft
+        nlCoefficient(i*2, 1);
+        nlRightHandSide(xN);
+        nlEnd(NL_ROW);
+    }
+
+    nlEnd(NL_MATRIX);
+    nlEnd(NL_SYSTEM);
+    nlSolve();
+
+    for (int i=0; i<N; i++) {
+        std::cout << nlGetVariable(i*2) << " " <<  nlGetVariable(i*2+1) << std::endl;
+    }
+
+    nlDeleteContext(nlGetCurrent());
+    return 0;
+}
+```
