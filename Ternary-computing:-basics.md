@@ -243,3 +243,10 @@ Three following tables list all 27 possible states of the full-adder. As before,
 </tbody>
 </table>
 
+The advantage of the full adder with respect to the half-adder is the possibility to stack multiple adders until we get enough trits to represent the number we want.
+
+Here is a stack of two adders:
+<img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/photos/full-adder/full-adder.jpg"/>
+
+And here how it solves -4 + 2:
+<img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/photos/full-adder/full-adder-(-4%2B2).jpg"/>
