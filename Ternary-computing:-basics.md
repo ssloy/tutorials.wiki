@@ -1,4 +1,4 @@
-<h2>Balanced ternary</h2>
+<h1>Balanced ternary</h1>
 
 I am working on a computer architecture principles lectures for our university; and as an assignment I'd like to propose to my students to build a simple programmable machine working in <b>ternary</b>. The main reason is fun: as a lecturer I must bring a bit of entertainment, otherwise I won't be listened to. Besides, it is important for historic reasons. Any further "why?!" questions will be answered "Because I can".
 
@@ -10,8 +10,8 @@ I chose the balanced ternary system: every trit represents one of three possible
 <img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/photos/trimux-smd-photo.jpg"/>
 
 
-<h2>The basic building block: ternary multiplexer</h2>
-<h3>Abstraction</h3>
+<h1>The basic building block: ternary multiplexer</h1>
+<h2>Abstraction</h2>
 
 The only block that will be used in my computer is the ternary multiplexer. 
 It can be seen as a black box with five pins: the selector pin receives a ternary signal (either -1, 0 or 1), and then there is a little switch inside the box that connects the output pin with one of three input pins inN, inO or inP.
@@ -35,7 +35,7 @@ One ternary multiplexer can be created with two DG403: one of the ICs receives -
 <img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/trimux-schema.png"/>
 
 <hr/>
-<h2>How to use it? Unary functions</h2>
+<h1>How to use it? Unary functions</h1>
 Let us omit the identity function that we can obtain by giving -1,0 and 1 to corresponding input pins of the multiplexer.
 
 For the beginnning let us increment input signal A by computing A+1 (of course, in the -1,0,1 ring):
@@ -113,11 +113,11 @@ Here is the table that lists all nine possible states of our half-adder. Each ce
 </tbody>
 </table>
 
-<h2>Three arguments: full adder</h2>
+<h1>Three arguments: full adder</h1>
 
 In the contrast with the half-adder, <a href="https://en.wikipedia.org/wiki/Adder_(electronics)#Full_adder">a full-adder</a> receives three inputs A,B,Cin and computes two outputs S and Cout related as A + B + Cin = S + 3*Cout. 
 
-<h3>Sum of three trits</h3>
+<h2>Sum of three trits</h2>
 
 If we want to compute a sum of A+B+Cin, the idea is the same as before: we use layer-by-layer preparation of inputs. The first layer receives A as an input, the second uses B and the last single-multiplexer layer uses Cin. Here is one possible way to compute the output S:
 
@@ -125,13 +125,13 @@ If we want to compute a sum of A+B+Cin, the idea is the same as before: we use l
 
 Note that when Cin=0, it behaves exactly in the same manner as the half-adder, therefore it is natural to see the inclusion (highlighted in green) of the half-adder schematics in the full-adder.
 
-<h3>Overflow (carry flag)</h3>
+<h2>Overflow (carry flag)</h2>
 
 The overflow trit can be computed in the same layer-by-layer way. It is also includes the half-adder!
 
 <img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/overflow.png"/>
 
-<h3>Hardware validation</h3>
+<h2>Hardware validation</h2>
 
 This time I was too lazy to use breadboards to test the full adder, so I made this one layer PCB:
 
@@ -253,7 +253,7 @@ And here how it solves -4 + 2 (the least significant trit is on the left):
 
 Of course, we do not need a full adder board for the least significant trit (we do not have carry flag for the input of the least significant trit), half-adder would suffice.
 
-<h2>Conclusion</h2>
+<h1>Conclusion</h1>
 
 This is the end of the introduction to ternary computing. Stay tuned for clocks, counters, memory and more!
 
