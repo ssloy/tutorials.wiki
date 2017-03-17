@@ -127,6 +127,21 @@ Note that when Cin=0, it behaves exactly in the same manner as the half-adder, t
 
 <h3>Overflow (carry flag)</h3>
 
+The overflow trit can be computed in the same layer-by-layer way. It is also includes the half-adder!
+
+<img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/overflow.png"/>
+
+<h3>Hardware validation</h3>
+
+This time I was too lazy to use breadboards to test the full adder, so I made this one layer PCB:
+
+<img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/photos/full-adder/pcb-layout.png"/>
+
+Here it is after the copper was etched:
+
+<img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/photos/full-adder/full-adder.jpg"/>
+
+Three following tables list all 27 possible states of the full-adder. As before, the photos are available for each state. Note that the middle table (Cin=0) is exactly the same as for the half-adder.
 
 <table style="text-align: center">
 <tbody>
