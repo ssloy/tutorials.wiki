@@ -1,6 +1,6 @@
 <h2>Balanced ternary</h2>
 
-I am working on a computer architecture principles lectures for our university; and as an assignment I'd like to propose to my students to build a simple programmable machine working in <b>ternary</b>. The main reason is fun: as a lecturer I must to bring a bit of entertainment, otherwise I won't be listened to. Besides, it is important for historic reasons. Note that any "why?!" questions will be answered "Because I can".
+I am working on a computer architecture principles lectures for our university; and as an assignment I'd like to propose to my students to build a simple programmable machine working in <b>ternary</b>. The main reason is fun: as a lecturer I must bring a bit of entertainment, otherwise I won't be listened to. Besides, it is important for historic reasons. Any further "why?!" questions will be answered "Because I can".
 
 This page describes the very basics, it won't go beyond a simple ternary adder (and its hardware implementation). Stay tuned for more.
 
@@ -80,9 +80,6 @@ Let us test the design! Red LED means -1, off means 0, green LED means 1. Thus, 
 
 Here is the table that lists all nine possible states of our half-adder. Each cell gives corresponding values for S and C. A link to a photo is provided for each cell.
 
-Pour le premier essai du multiplexeur ternaire je tente le demi-additionneur, il prend deux trits en entrée (A + B) et il sort le résultat (S) et le retenu (C). Les entrées et les sorties sont affichées avec des LEDs bicouleurs : rouge pour -1, éteinte pour 0 et verte pour 1. L'opération calculée est donc A + B = S + C*3.
-
-
 <table style="text-align: center">
 <tbody>
 <tr>
@@ -116,14 +113,20 @@ Pour le premier essai du multiplexeur ternaire je tente le demi-additionneur, il
 </tbody>
 </table>
 
-<h1>Et un petit essai avec un additionneur complet</h1>
+<h2>Three arguments: full adder</h2>
 
-L'additionneur complet possede trois entrées A,B et Cin, et il donne deux sorties S et Cout de sorte à ce que
-A+B+Cin = S + 3*Cout.
+In the contrast with the half-adder, <a href="https://en.wikipedia.org/wiki/Adder_(electronics)#Full_adder">a full-adder</a> receives three inputs A,B,Cin and computes two outputs S and Cout related as A + B + Cin = S + 3*Cout. 
 
-<img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/photos/full-adder/full-adder.jpg" />
+<h3>Sum of three trits</h3>
 
-Les trois tables suivantes donnent 27 configurations possibles. Les données sont presentées par trois tables : une pour chaque valeur de Cin. Les cellules des tables sont les couples de (S,Cout) correspondants aux entrées :
+If we want to compute a sum of A+B+Cin, the idea is the same as before: we use layer-by-layer preparation of inputs. The first layer receives A as an input, the second uses B and the last single-multiplexer layer uses Cin. Here is one possible way to compute the output S:
+
+<img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/A%2BB%2BCin.png"/>
+
+Note that when Cin=0, it behaves exactly in the same manner as the half-adder, therefore it is natural to see the inclusion (highlighted in green) of the half-adder schematics in the full-adder.
+
+<h3>Overflow (carry flag)</h3>
+
 
 <table style="text-align: center">
 <tbody>
