@@ -71,7 +71,7 @@ If we want to compute consensus function of two ternary signals (consensus equal
 
 <img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/cons(A%2CB).png"/>
 
-<h3>Hardware implementation</h3>
+<h2>Hardware implementation</h2>
 In fact, we just created <a href="https://en.wikipedia.org/wiki/Adder_(electronics)#Half_adder">a half-adder</a>. For two inputs A and B it computes two outputs S and C related as A + B = S + 3*C. S is the sum and C is the carry flag.
 
 Let us test the design! Red LED means -1, off means 0, green LED means 1. Thus, this photo tells us that S=-1, C=1, or, in other words, 1+1 = -1 + 3*1:
