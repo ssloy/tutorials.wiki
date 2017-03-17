@@ -248,5 +248,12 @@ The advantage of the full adder with respect to the half-adder is the possibilit
 Here is a stack of two adders:
 <img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/photos/full-adder/full-adder.jpg"/>
 
-And here how it solves -4 + 2:
+And here how it solves -4 + 2 (the least significant trit is on the left):
 <img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/photos/full-adder/full-adder-(-4%2B2).jpg"/>
+
+Of course, we do not need a full adder board for the least significant trit (we do not have carry flag for the input of the least significant trit), half-adder would suffice.
+
+<h2>Conclusion</h2>
+
+This is the end of the introduction to ternary computing. Stay tuned for clocks, counters, memory and more!
+
