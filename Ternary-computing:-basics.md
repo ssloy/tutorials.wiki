@@ -66,7 +66,7 @@ So, one multiplexer allows us to compute any unary function. To compute a functi
 
 There are two layers of multiplexers: the first one computes unary functions of A, and the second layer combines them in accordance with B.
 
-<h2>Consensus<h2>
+<h2>Consensus</h2>
 If we want to compute consensus function of two ternary signals (consensus equals -1 if A=B=-1, equals 1 if A=B=1 and is zero otherwise), then we can do it like this:
 
 <img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/cons(A%2CB).png"/>
