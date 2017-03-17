@@ -1,87 +1,84 @@
 <h2>Balanced ternary</h2>
 
-Я готовлю курс лекций по архитектуре компьютеров для студентов нашего университета, и в качестве небольшой практической разминки я бы хотел предложить студентам построить примитивный программируемый вычислитель в троичной логике. Конкретно эта статья рассказывает про базовый модуль, который будет использоваться в постройке, а именно про троичный мультиплексор. В данном тексте я не пойду дальше простейшего сумматора (и его реализации в железе), текст и так получается достаточно насыщенным. В последующих статьях я буду потихоньку рассказывать, куда меня эта кривая заведёт, так как я в самом начале авантюры.
+I am working on a computer architecture principles lectures for our university; and as an assignment I'd like to propose to my students to build a simple programmable machine working in <b>ternary</b>. The main reason is fun: as a lecturer I must to bring a bit of entertainment, otherwise I won't be listened to. Besides, it is important for historic reasons. Note that any "why?!" questions will be answered "Because I can".
 
-Я выбрал сбалансированную троичную систему, в которой один трит может представлять одно из трёх значений -1, 0 или 1. Весьма подробно о ней можно почитать <a href="http://homepage.divms.uiowa.edu/~jones/ternary/logic.shtml#xor">тут</a>. 
+This page describes the very basics, it won't go beyond a simple ternary adder (and its hardware implementation). Stay tuned for more.
 
-На любые вопросы из разряда "зачем?!" я отвечаю заранее: "Because I can".
+I chose the balanced ternary system: every trit represents one of three possible states, -1, 0 or 1. A very extensive description of this system may be found <a href="http://homepage.divms.uiowa.edu/~jones/ternary/logic.shtml#xor">here</a>. 
 
-<img src="https://habrastorage.org/getpro/habr/post_images/712/d3c/f01/712d3cf01d8b437e26a030f5878da525.jpg"/>
-<habracut/>
-<h2>Стройматериал: троичный мультиплексор</h2>
-<h3>Логический уровень</h3>
-Базовым стройматериалом является троичный мультиплексор. Логически это штука о пяти выводах: на один из них (sel) подаётся троичный сигнал селектора, и в зависимости от него на выход мультиплексора (out) подаётся один из трёх входных сигналов inN, inO или inP. 
 
-На схемах его обычно рисуют как-то так:
+<img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/photos/trimux-smd-photo.jpg"/>
 
-<img src="https://habrastorage.org/getpro/habr/post_images/fa6/2f1/326/fa62f1326b7053dc3054e614053ba6c3.png"/>
 
-Демультиплексор работает похожим образом: в зависимости от селектора один вход замыкается на один из трёх выходов. Та железка, что использую я, имеет двунаправленные ключи, так что она разом и мультиплексор, и демультиплексор (впрочем, возможности демультиплексирования я пока не использую).
+<h2>The basic building block: ternary multiplexer</h2>
+<h3>Abstraction</h3>
 
-<h2>Реализация в железе</h2>
-Дизайн железки принадлежит <a href="http://nedocon.com/store/trimux/">Александру Шабаршину</a>, я его честно целиком свистнул. Единственное, что я сделал, так это развёл железку под поверхностный монтаж, т.к. эти микросхемы существенно дешевле выводных, в китае можно их взять по 50 центов за штуку.
+The only block that will be used in my computer is the ternary multiplexer. 
+It can be seen as a black box with five pins: the selector pin receives a ternary signal (either -1, 0 or 1), and then there is a little switch inside the box that connects the output pin with one of three input pins inN, inO or inP.
 
-<img src="https://habrastorage.org/getpro/habr/post_images/836/b05/101/836b05101a367c485c0b0e23f4c240f3.png"/>
+Usually it is depicted as shown here:
 
-До того, как я наткнулся на этот дизайн (к слову, немало информации по троичным вычислениям и железкам для них есть на <a href="http://www.nedopc.org/forum/">форуме Александра</a>), я пытался городить огород из cd4016 и cd4007, что работало, но было крайне громоздко и неудобно. Использование ключей dg403 даёт настоящий троичный элемент без какой бы то ни было избыточности типа кодирования троичной системы в двухбитовой двоичной.
+<img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/multiplexer.png"/>
 
-Кстати, в отличие от многих теоретиков, Александр пошёл гораздо дальше, он разработал и заказал собственные микросхемы, работающие на троичной логике:
+Ternary demultiplexer works in the similar way: depending on the selector pin one input is connected with one of three possible output pins. Note that in my hardware I use CMOS analog switches. Those are bi-directional, so the hardware can be used both as multiplexer and demultiplexer. But anyways, for now I do not use demultiplexing possibilities.
 
-<img src="https://habrastorage.org/getpro/habr/post_images/220/985/d36/220985d3606cf3ddf5eac15faf64a527.jpg"/>
+<h2>Hardware implementation</h2>
+The basic design was proposed by <a href="http://nedocon.com/store/trimux/">Shaos</a>.
+The only thing I did is to create SMD version of the TRIMUX. Surface mount dg403 switches can be bought for 50p per piece in China.
 
-Для создания одного мультиплексора TRIMUX Александр использовал две микросхемы ключей dg403, у одной логика запитана между -5В и 0В, а у второй между 0В и 5В, что позволяет работать с троичным сигналом, представленным тремя уровнями напряжения -5, 0 и 5В. Но это оставляет половину ног свободной, поэтому в две микросхемы dg403 как раз умещаются два троичных мультиплексора.
+<img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/trimux_smd_kicad.png"/>
 
-<img src="https://habrastorage.org/getpro/habr/post_images/ed6/c8c/23e/ed6c8c23e36c5f0c0cdb73879ea1d2e2.png"/>
+Before I found this design I tried to use combinations of cd4007 and cd4016. It worked, but the hardware is cumbersome and ugly. DG403 switches provide true ternary computing possibilities without any redundancy like to use two-bit binary and ban one of four configurations.
 
-<hr/>
-<h2>Как это использовать? Функции одного аргумента</h2>
-Давайте пропустим тривиальную тождественную функцию, которую можно получить, подав на соответствующие входы мультиплексора -1, 0, 1.
+One ternary multiplexer can be created with two DG403: one of the ICs receives -5V to 0V power input, while the other one is powered with 0V to 5V, and it allows use ternary signals represented by three tensions -5V, 0V and 5V, respectively. This design uses only half of dg403 pins, therefore it is natural to create a board with two multiplexers.
 
-Для начала давайте прибавим ко входному сигналу А единицу (разумеется, в кольце -1,0,1):
-
-<img src="https://habrastorage.org/getpro/habr/post_images/6ec/418/89b/6ec41889be1febaec02426cdf76c5aa7.png"/>
+<img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/trimux-schema.png"/>
 
 <hr/>
-А вот так мы можем единицу вычесть:
+<h2>How to use it? Unary functions</h2>
+Let us omit the identity function that we can obtain by giving -1,0 and 1 to corresponding input pins of the multiplexer.
 
-<img src="https://habrastorage.org/getpro/habr/post_images/d04/e09/7c6/d04e097c641100cee37e1e74dc47b400.png"/>
+For the beginnning let us increment input signal A by computing A+1 (of course, in the -1,0,1 ring):
 
-<hr/>
-Вот так мы можем посчитать функцию одного аргумента max(A,0):
-
-<img src="https://habrastorage.org/getpro/habr/post_images/689/b1b/36f/689b1b36f1151b600e93994c8f547eec.png"/>
+<img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/A%2B1.png"/>
 
 <hr/>
-А вот так min(A,0):
+Here is the way we can decrement the input:
 
-<img src="https://habrastorage.org/getpro/habr/post_images/569/3fb/da1/5693fbda1d585d3c6dff13d9c8a6303c.png"/>
+<img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/A-1.png"/>
 
 <hr/>
-<h1>Функции двух аргументов: полусумматор</h1>
+Let us compute max(A,0):
+
+<img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/max(A%2C0).png"/>
+
+<hr/>
+And the min(A,0):
+
+<img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/min(A%2C0).png"/>
+
+<hr/>
+<h1>Functions of two arguments: half-adder</h1>
 <h2>A+B</h2>
-Итак, одного мультиплексора нам хватает для того, чтобы посчитать функцию одного аргумента. Чтобы посчитать функцию двух аргументов, придётся использовать три или четыре мультиплексора. Например, если мы хотим посчитать сумму двух троичных сигналов A и B (по-прежнему в рамках кольца -1,0,1), то можно использовать такую схему:
+So, one multiplexer allows us to compute any unary function. To compute a function of two arguments we need to use three or four multiplexers. For example, if we want to compute a sum of two signals A and B (still in the ring -1,0,1), then we can use this schema:
 
-<img src="https://habrastorage.org/getpro/habr/post_images/07f/113/944/07f11394402a81d3b74ccd9d1daf959b.png"/>
+<img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/A%2BB.png"/>
 
-Первый уровень мультиплексоров считает функции одного аргумента от сигнала А, а второй их использует в зависимости от уровня сигнала B.
+There are two layers of multiplexers: the first one computes unary functions of A, and the second layer combines them in accordance with B.
 
-<h2>Консенсус</h2>
-Если мы хотим посчитать функцию консенсуса от двух троичных сигналов (она равна -1 если A=B=-1 и равна 1 если A=B=1, иначе она равняется нулю), то это можно сделать так:
+<h2>Consensus<h2>
+If we want to compute consensus function of two ternary signals (consensus equals -1 if A=B=-1, equals 1 if A=B=1 and is zero otherwise), then we can do it like this:
 
-<img src="https://habrastorage.org/getpro/habr/post_images/af6/5dd/f4c/af65ddf4c6f4d4fded5103e42cf97c94.png"/>
+<img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/cons(A%2CB).png"/>
 
-<h3>Реализация в железе</h3>
-Итак, мы только что создали <a href="https://en.wikipedia.org/wiki/Adder_(electronics)#Half_adder">полусумматор</a>. В зависимости от двух входов А и B он выдаёт два выхода S и С, которые можно посчитать как A+B = S + 3*C.
+<h3>Hardware implementation</h3>
+In fact, we just created <a href="https://en.wikipedia.org/wiki/Adder_(electronics)#Half_adder">a half-adder</a>. For two inputs A and B it computes two outputs S and C related as A + B = S + 3*C. S is the sum and C is the carry flag.
 
-Давайте его тестировать! Красный диод = -1, выключенный = 0, зелёный = 1. Таким образом, эта фотография нам говорит, что S=-1, C=1, то есть, 1+1 = -1 + 3*1:
+Let us test the design! Red LED means -1, off means 0, green LED means 1. Thus, this photo tells us that S=-1, C=1, or, in other words, 1+1 = -1 + 3*1:
 
-<img src="https://habrastorage.org/getpro/habr/post_images/867/642/243/86764224362674d974a56f2059077754.jpg"/>
+<img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/photos/half-adder/half-adder.jpg"/>
 
-Вот эта табличка даёт все девять возможных состояний нашего полусумматора, каждая ячейка приводит соответствующие значения S и С. По ссылкам в ячейках соответствующие фотографии железа. 
-
-J'ai reçu les switches DG403, voici ce que ça donne une fois soudé :
-
-<img src="https://members.loria.fr/dsokolov/files/ternary/trimux-smd-photo.jpg" />
+Here is the table that lists all nine possible states of our half-adder. Each cell gives corresponding values for S and C. A link to a photo is provided for each cell.
 
 Pour le premier essai du multiplexeur ternaire je tente le demi-additionneur, il prend deux trits en entrée (A + B) et il sort le résultat (S) et le retenu (C). Les entrées et les sorties sont affichées avec des LEDs bicouleurs : rouge pour -1, éteinte pour 0 et verte pour 1. L'opération calculée est donc A + B = S + C*3.
 
