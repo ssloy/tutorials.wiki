@@ -34,7 +34,7 @@ One ternary multiplexer can be created with two DG403: one of the ICs receives -
 
 <img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/trimux-schema.png"/>
 
-Do not hesitate to contact Shaos <a href="http://www.nedopc.org/forum/viewforum.php?f=62">here</a>. Amazing guy, unlike most of theoreticians in ternary, he designed and fabricated his own ternary ICs!
+Do not hesitate to contact Shaos <a href="http://www.nedopc.org/forum/viewforum.php?f=62">here</a>. Amazing guy, instead of speculating about benefits of the ternary, he designed and fabricated his own ternary ICs!
 
 <img src="https://hsto.org/getpro/habr/post_images/220/985/d36/220985d3606cf3ddf5eac15faf64a527.jpg"/>
 
