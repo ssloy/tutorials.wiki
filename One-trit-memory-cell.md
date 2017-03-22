@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/photos/trimux_and_trimuxsmd.jpg"/>
+
 <img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/trimux-io-schema.png"/>
 
 <img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/trimuxio_kicad.png"/>
