@@ -6,6 +6,6 @@
 
 <img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/ternary_d_latch.png"/>
 
-video
+<iframe width="560" height="315" src="https://www.youtube.com/embed/VCJHS836rlI" frameborder="0" allowfullscreen></iframe>
 
 <img src="https://raw.githubusercontent.com/ssloy/tutorials/master/ternary/doc/ternary_d_master_slave_latch.png"/>
